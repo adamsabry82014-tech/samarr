@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Creative — Samar Portfolio</title>
+  <title>Creative — Samar Saber · Designer Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fredoka:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -11,13 +11,13 @@
     :root {
       --bg: #140b0f;
       --surface: #211218;
-      --surface-2: #2b1720;
+      --surface-2: #2c1720;
       --text: #fbf3ec;
       --muted: #cbb5ae;
       --coral: #d9626c;
       --coral-bright: #ef7882;
       --champagne: #f4d6a8;
-      --border: rgba(244, 214, 168, 0.2);
+      --border: rgba(244, 214, 168, 0.22);
     }
 
     body.soft-light {
@@ -28,7 +28,7 @@
       --muted: #695158;
       --coral: #cf5662;
       --coral-bright: #e06a75;
-      --champagne: #e8be84;
+      --champagne: #9d5b25;
       --border: rgba(28, 16, 21, 0.14);
     }
 
@@ -46,29 +46,29 @@
         radial-gradient(circle at 88% 18%, rgba(244, 214, 168, 0.14), transparent 45%),
         var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.65;
       overflow-x: hidden;
       transition: background 0.3s ease, color 0.3s ease;
     }
 
     .container {
-      max-width: 1160px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 0 1.5rem;
     }
 
-    /* Top Header with Top-Left "Creative" Logo */
+    /* Sticky Top Header with Top-Left "Creative" Logo */
     header.site-header {
       position: sticky;
       top: 0;
       z-index: 40;
       backdrop-filter: blur(12px);
-      background: rgba(20, 11, 15, 0.72);
+      background: rgba(20, 11, 15, 0.78);
       border-bottom: 1px solid var(--border);
     }
 
     body.soft-light header.site-header {
-      background: rgba(248, 236, 230, 0.78);
+      background: rgba(248, 236, 230, 0.84);
     }
 
     .header-inner {
@@ -86,7 +86,7 @@
       text-decoration: none;
       font-family: "Fredoka", cursive, sans-serif;
       font-weight: 700;
-      font-size: 1.65rem;
+      font-size: 1.7rem;
       color: var(--champagne);
       -webkit-text-stroke: 1.4px #180c11;
       paint-order: stroke fill;
@@ -106,6 +106,7 @@
       display: flex;
       align-items: center;
       gap: 1.4rem;
+      flex-wrap: wrap;
     }
 
     .nav-group a {
@@ -124,26 +125,26 @@
       background: var(--surface-2);
       color: var(--champagne);
       border: 1px solid var(--border);
-      padding: 0.42rem 0.85rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 999px;
       font-size: 0.8rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    /* Split Bento Hero */
+    /* Split Hero + Strip */
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
+      grid-template-columns: 1.3fr 0.9fr;
       gap: 1.5rem;
-      padding: 2.5rem 0 2rem;
+      padding: 2.5rem 0 1.5rem;
     }
 
     .hero-main {
-      background: linear-gradient(145deg, rgba(217, 98, 108, 0.24), var(--surface));
+      background: linear-gradient(145deg, rgba(217, 98, 108, 0.25), var(--surface));
       border: 1px solid var(--border);
       border-radius: 24px;
-      padding: clamp(1.75rem, 4vw, 3rem);
+      padding: clamp(1.75rem, 4vw, 3.2rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -153,11 +154,11 @@
     .eyebrow {
       display: inline-block;
       color: var(--champagne);
-      background: rgba(217, 98, 108, 0.25);
+      background: rgba(217, 98, 108, 0.24);
       border: 1px solid var(--border);
-      padding: 0.3rem 0.8rem;
+      padding: 0.32rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -165,8 +166,8 @@
     }
 
     .hero-main h1 {
-      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
-      line-height: 1.08;
+      font-size: clamp(2.2rem, 4.6vw, 3.7rem);
+      line-height: 1.07;
       font-weight: 800;
       margin-top: 1rem;
     }
@@ -176,13 +177,13 @@
       font-style: italic;
       font-weight: 600;
       color: var(--champagne);
-      font-size: 1.12em;
+      font-size: 1.14em;
     }
 
     .hero-main p {
       color: var(--muted);
       margin-top: 1rem;
-      max-width: 520px;
+      max-width: 560px;
       font-size: 1rem;
     }
 
@@ -190,17 +191,20 @@
       display: flex;
       gap: 0.85rem;
       flex-wrap: wrap;
-      margin-top: 1.5rem;
+      margin-top: 1.6rem;
     }
 
     .btn-coral {
       background: linear-gradient(135deg, var(--coral-bright), var(--coral));
       color: #fff;
       text-decoration: none;
+      border: none;
       font-weight: 700;
-      padding: 0.75rem 1.35rem;
+      padding: 0.78rem 1.4rem;
       border-radius: 12px;
       font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-block;
     }
 
     .btn-ghost {
@@ -209,9 +213,11 @@
       border: 1px solid var(--border);
       text-decoration: none;
       font-weight: 700;
-      padding: 0.75rem 1.35rem;
+      padding: 0.78rem 1.4rem;
       border-radius: 12px;
       font-size: 0.9rem;
+      cursor: pointer;
+      display: inline-block;
     }
 
     .hero-side {
@@ -221,10 +227,10 @@
     }
 
     .quote-card {
-      background: linear-gradient(160deg, #cf5965 0%, #8f3444 100%);
+      background: linear-gradient(160deg, #cf5965 0%, #7d2939 100%);
       color: #fff7ef;
       border-radius: 24px;
-      padding: 1.75rem;
+      padding: 1.85rem;
       border: 1px solid rgba(244, 214, 168, 0.35);
       flex: 1;
       display: flex;
@@ -235,17 +241,17 @@
     .quote-card blockquote {
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
-      font-size: 1.65rem;
-      line-height: 1.25;
-      color: var(--champagne);
+      font-size: 1.75rem;
+      line-height: 1.24;
+      color: #fff3dc;
     }
 
     .quote-card span {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      opacity: 0.9;
-      margin-top: 1rem;
+      opacity: 0.92;
+      margin-top: 1.25rem;
       display: block;
     }
 
@@ -254,46 +260,84 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 1.35rem 1.75rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      text-align: center;
     }
 
     .stats-card strong {
-      font-size: 1.45rem;
+      font-size: 1.35rem;
       color: var(--champagne);
       display: block;
     }
 
     .stats-card small {
       color: var(--muted);
-      font-size: 0.8rem;
+      font-size: 0.76rem;
     }
 
-    /* Scroll Transition Section */
-    .scroll-section {
-      padding: 3.5rem 0 2rem;
+    .capabilities-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 0.5rem 0 3.5rem;
+    }
+
+    .cap-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem 1.4rem;
+    }
+
+    .cap-box h3 {
+      font-size: 1rem;
+      color: var(--champagne);
+      margin-bottom: 0.3rem;
+    }
+
+    .cap-box p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    /* Section Headings */
+    section.block {
+      padding: 3.5rem 0;
     }
 
     .section-head {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: flex-end;
       flex-wrap: wrap;
-      gap: 0.75rem;
-      margin-bottom: 1.25rem;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .section-head .kicker {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      color: var(--coral-bright);
+      font-size: 1.2rem;
+      display: block;
+      margin-bottom: 0.1rem;
     }
 
     .section-head h2 {
-      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-size: clamp(1.7rem, 3.4vw, 2.5rem);
       font-weight: 800;
+      line-height: 1.1;
     }
 
     .section-head p {
       color: var(--muted);
-      font-size: 0.92rem;
+      font-size: 0.94rem;
+      max-width: 440px;
     }
 
+    /* Scroll Frame Transition */
     .scroll-track {
       height: 165vh;
       position: relative;
@@ -317,13 +361,13 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.65) saturate(1.1);
+      filter: brightness(0.62) saturate(1.1);
     }
 
     .scroll-tint {
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(217, 98, 108, 0.28), rgba(20, 11, 15, 0.45));
+      background: linear-gradient(135deg, rgba(217, 98, 108, 0.28), rgba(20, 11, 15, 0.48));
       pointer-events: none;
     }
 
@@ -335,7 +379,7 @@
       border-radius: var(--frame-r, 20px);
       overflow: hidden;
       border: 2px solid var(--champagne);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
       background: var(--surface-2);
     }
 
@@ -352,9 +396,9 @@
       left: 50%;
       transform: translateX(-50%);
       z-index: 3;
-      background: rgba(20, 11, 15, 0.85);
-      color: var(--champagne);
-      border: 1px solid var(--border);
+      background: rgba(20, 11, 15, 0.88);
+      color: #f4d6a8;
+      border: 1px solid rgba(244, 214, 168, 0.3);
       padding: 0.45rem 1rem;
       border-radius: 999px;
       font-size: 0.82rem;
@@ -362,11 +406,7 @@
       white-space: nowrap;
     }
 
-    /* Topic-to-Picture Switcher Section */
-    .topics-section {
-      padding: 4.5rem 0 4rem;
-    }
-
+    /* Topic-to-Picture Switcher */
     .topics-grid {
       display: grid;
       grid-template-columns: 0.9fr 1.25fr;
@@ -423,7 +463,7 @@
 
     .topic-stage img {
       width: 100%;
-      height: 380px;
+      height: 390px;
       object-fit: cover;
       display: block;
     }
@@ -448,17 +488,266 @@
       margin-top: 0.2rem;
     }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 2rem 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
+    /* Selected Designer Work Grid */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
     }
 
-    @media (max-width: 860px) {
+    .work-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--champagne);
+    }
+
+    .work-thumb {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .work-content {
+      padding: 1.25rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .work-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--coral-bright);
+      font-weight: 700;
+    }
+
+    .work-content h3 {
+      font-size: 1.15rem;
+      color: var(--champagne);
+    }
+
+    .work-content p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      flex: 1;
+    }
+
+    .work-open {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-top: 0.3rem;
+    }
+
+    /* Process Section */
+    .process-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.35rem;
+    }
+
+    .step-num {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.75rem;
+      color: var(--coral-bright);
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .step-card h3 {
+      font-size: 1.02rem;
+      color: var(--champagne);
+      margin-bottom: 0.4rem;
+    }
+
+    .step-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Contact / Inquiry Section */
+    .contact-panel {
+      background: linear-gradient(140deg, rgba(217, 98, 108, 0.22), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      line-height: 1.12;
+      margin-bottom: 0.75rem;
+    }
+
+    .contact-panel h2 em {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      color: var(--champagne);
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin-bottom: 1.35rem;
+    }
+
+    .brief-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.25rem;
+    }
+
+    .brief-box label {
+      display: block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--champagne);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .brief-box textarea {
+      width: 100%;
+      min-height: 110px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      margin-bottom: 0.75rem;
+    }
+
+    .brief-status {
+      font-size: 0.82rem;
+      color: var(--champagne);
+      margin-top: 0.5rem;
+      min-height: 1.2em;
+    }
+
+    /* Lightbox Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 5, 8, 0.85);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 80;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      max-width: 780px;
+      width: 100%;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card img {
+      width: 100%;
+      max-height: 430px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .modal-body {
+      padding: 1.4rem 1.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-body h3 {
+      font-size: 1.3rem;
+      color: var(--champagne);
+    }
+
+    .modal-body p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-top: 0.35rem;
+      max-width: 520px;
+    }
+
+    .close-modal {
+      background: var(--coral);
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0 2.5rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.86rem;
+      margin-top: 2rem;
+    }
+
+    @media (max-width: 960px) {
       .hero-grid,
-      .topics-grid {
+      .topics-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+      .works-grid,
+      .capabilities-strip {
+        grid-template-columns: 1fr 1fr;
+      }
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .works-grid,
+      .capabilities-strip,
+      .process-grid {
         grid-template-columns: 1fr;
       }
       .nav-group a {
@@ -475,8 +764,10 @@
         <span>Creative</span>
       </a>
       <nav class="nav-group">
-        <a href="#scroll-showcase">Scroll Transition</a>
-        <a href="#topic-gallery">Topic Pictures</a>
+        <a href="#scroll-showcase">Scroll FX</a>
+        <a href="#topic-gallery">Topics</a>
+        <a href="#selected-work">Selected Work</a>
+        <a href="#process">Process</a>
         <a href="#contact">Contact</a>
         <button class="mode-btn" id="modeToggle" type="button">Light / Dark</button>
       </nav>
@@ -484,19 +775,20 @@
   </header>
 
   <main class="container" id="top">
-    <!-- New Split Hero Layout -->
+    <!-- Hero Grid -->
     <section class="hero-grid">
       <div class="hero-main">
         <div>
-          <span class="eyebrow">Samar Designer · Visual Portfolio</span>
-          <h1>Turning bold ideas into <em>distinctive</em> visual stories.</h1>
+          <span class="eyebrow">Samar Saber · Graphic & Visual Designer</span>
+          <h1>Crafting expressive visuals with <em>character</em> and warmth.</h1>
           <p>
-            A fresh editorial layout blending coral-rose warmth, champagne highlights,
-            and interactive visual showcases.
+            Designer portfolio blending bold coral-rose tones, champagne highlights,
+            editorial typography, and interactive visual showcases for brands,
+            campaigns, and digital storytelling.
           </p>
           <div class="hero-actions">
-            <a href="#topic-gallery" class="btn-coral">Browse by Topic</a>
-            <a href="#scroll-showcase" class="btn-ghost">Try Scroll View</a>
+            <a href="#selected-work" class="btn-coral">Explore Selected Work</a>
+            <a href="#topic-gallery" class="btn-ghost">Browse Topic Pictures</a>
           </div>
         </div>
       </div>
@@ -508,22 +800,45 @@
         </div>
         <div class="stats-card">
           <div>
-            <strong>06 Topics</strong>
-            <small>Interactive picture selector</small>
+            <strong>06</strong>
+            <small>Visual Topics</small>
           </div>
           <div>
-            <strong>Scroll FX</strong>
-            <small>Smooth frame transition</small>
+            <strong>06</strong>
+            <small>Featured Pieces</small>
+          </div>
+          <div>
+            <strong>24/7</strong>
+            <small>Live Showcase</small>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Scroll Transition Showcase -->
-    <section class="scroll-section" id="scroll-showcase">
+    <!-- Designer Capabilities Strip -->
+    <section class="capabilities-strip" aria-label="Design Focus Areas">
+      <div class="cap-box">
+        <h3>Posters & Visual Identity</h3>
+        <p>Expressive lettering, badges, and cohesive color systems that stand out immediately.</p>
+      </div>
+      <div class="cap-box">
+        <h3>Campaigns & Social Art</h3>
+        <p>Scroll-stopping layouts and series designed for digital launches and creative storytelling.</p>
+      </div>
+      <div class="cap-box">
+        <h3>Photo & Motion Direction</h3>
+        <p>Mood-driven framing, color grading, and dynamic visual transitions across screens.</p>
+      </div>
+    </section>
+
+    <!-- Scroll Frame Transition -->
+    <section class="block" id="scroll-showcase">
       <div class="section-head">
-        <h2>Scroll Frame Transition</h2>
-        <p>Scroll down through this section to expand the inner picture frame.</p>
+        <div>
+          <span class="kicker">Interactive Motion</span>
+          <h2>Scroll Frame Transition</h2>
+        </div>
+        <p>Scroll through this section to expand the inner picture frame smoothly.</p>
       </div>
 
       <div class="scroll-track" id="scrollTrack">
@@ -546,10 +861,13 @@
     </section>
 
     <!-- Topic-Based Picture Switcher -->
-    <section class="topics-section" id="topic-gallery">
+    <section class="block" id="topic-gallery">
       <div class="section-head">
-        <h2>Pick a Topic to View Its Picture</h2>
-        <p>Select any topic on the left to display its matching picture.</p>
+        <div>
+          <span class="kicker">Topic Selector</span>
+          <h2>Pick a Topic to View Its Picture</h2>
+        </div>
+        <p>Select any topic on the left to switch the featured visual on the right.</p>
       </div>
 
       <div class="topics-grid">
@@ -564,18 +882,105 @@
           <div class="topic-stage-body">
             <div>
               <h3 id="topicTitle">Brand & Campaign</h3>
-              <p id="topicDesc">Bold visual direction and campaign concepts.</p>
+              <p id="topicDesc">Cohesive identity concepts, posters, and campaign visuals.</p>
             </div>
             <span class="eyebrow" id="topicBadge">01 / 06</span>
           </div>
         </div>
       </div>
     </section>
+
+    <!-- Selected Designer Work Grid -->
+    <section class="block" id="selected-work">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Curated Archive</span>
+          <h2>Selected Designer Work</h2>
+        </div>
+        <p>Click any card to open a larger preview with notes on the direction.</p>
+      </div>
+
+      <div class="works-grid" id="worksGrid"></div>
+    </section>
+
+    <!-- Design Process -->
+    <section class="block" id="process">
+      <div class="section-head">
+        <div>
+          <span class="kicker">How I Work</span>
+          <h2>From Idea to Final Frame</h2>
+        </div>
+        <p>A clear four-step visual process focused on mood, hierarchy, and polish.</p>
+      </div>
+
+      <div class="process-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <h3>Creative Brief</h3>
+          <p>Clarify the message, audience, and emotional tone before opening the canvas.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <h3>Color & Type Mood</h3>
+          <p>Test pairings like warm coral, champagne gold, and expressive display lettering.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <h3>Composition & Visuals</h3>
+          <p>Arrange focal points, badges, quotes, and imagery so the eye flows naturally.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <h3>Final Polish</h3>
+          <p>Refine contrast, spacing, and export formats ready for print, social, or web.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact & Quick Brief -->
+    <section class="block" id="contact">
+      <div class="contact-panel">
+        <div>
+          <span class="kicker">Let's Collaborate</span>
+          <h2>Have a visual project in <em>mind</em>?</h2>
+          <p>
+            Reach out for poster design, social campaigns, visual identity, or creative
+            direction.
+          </p>
+          <div class="hero-actions">
+            <a href="mailto:s_saber7@hotmail.com" class="btn-coral">Email Samar</a>
+            <a href="#selected-work" class="btn-ghost">Back to Work</a>
+          </div>
+        </div>
+
+        <div class="brief-box">
+          <label for="briefText">Quick Project Note</label>
+          <textarea id="briefText">Hi Samar, I'd love to collaborate on a visual/design project around [topic] with a [mood/style] feel.</textarea>
+          <button type="button" class="btn-ghost" id="copyBriefBtn">Copy Note</button>
+          <div class="brief-status" id="briefStatus"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer id="contact">
+  <!-- Lightbox Modal for Selected Work -->
+  <div class="modal-backdrop" id="workModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <img id="modalImg" src="" alt="" />
+      <div class="modal-body">
+        <div>
+          <span class="eyebrow" id="modalCategory">Category</span>
+          <h3 id="modalTitle" style="margin-top: 0.45rem;">Work Title</h3>
+          <p id="modalDesc">Description</p>
+        </div>
+        <button type="button" class="close-modal" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>
     <div class="container">
-      Creative Portfolio · Samar Saber · <a href="mailto:samar.designer73@gmail.com" style="color: var(--champagne);">s_saber7@hotmail.com</a>
+      Creative Portfolio · Samar Saber · <a href="mailto:s_saber7@hotmail.com" style="color: var(--champagne);">s_saber7@hotmail.com</a>
     </div>
   </footer>
 
@@ -596,7 +1001,7 @@
       const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
 
       const startW = Math.min(320, window.innerWidth * 0.7);
-      const endW = Math.min(window.innerWidth * 0.88, 1080);
+      const endW = Math.min(window.innerWidth * 0.88, 1120);
       const startH = 340;
       const endH = Math.min(window.innerHeight * 0.68, 560);
       const radius = Math.round(20 - progress * 8);
@@ -611,7 +1016,7 @@
     window.addEventListener("resize", updateScrollTransition);
     updateScrollTransition();
 
-    // Topic-based picture selector
+    // Topic-based picture switcher
     const topics = [
       {
         title: "Brand & Campaign",
@@ -679,6 +1084,104 @@
 
     syncTopic();
     renderTopics();
+
+    // Selected Designer Work Cards + Lightbox
+    const works = [
+      {
+        category: "Poster & Identity",
+        year: "2024",
+        title: "Creative Self-Doubt Series",
+        desc: "Playful bold display lettering paired with warm coral-rose framing and editorial quote balance.",
+        img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        category: "Campaign Visuals",
+        year: "2025",
+        title: "Coastal Horizon Study",
+        desc: "Warm sunlit framing and clean contrast designed for seasonal visual storytelling.",
+        img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        category: "Editorial Layout",
+        year: "2025",
+        title: "Golden Route Series",
+        desc: "Rich warm highlights and structured visual rhythm for print and digital lookbooks.",
+        img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        category: "Motion & Stage",
+        year: "2026",
+        title: "Arena Light & Motion",
+        desc: "High-energy visual pacing and dramatic lighting for event and motion showcases.",
+        img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        category: "Social System",
+        year: "2026",
+        title: "Feed Grid Architecture",
+        desc: "Consistent card hierarchy and color accents built for multi-post social feeds.",
+        img: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        category: "Concept Direction",
+        year: "2026",
+        title: "Atmospheric Concept Frame",
+        desc: "Moody depth and focal contrast exploring narrative visual direction.",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80"
+      }
+    ];
+
+    const worksGrid = document.getElementById("worksGrid");
+    const workModal = document.getElementById("workModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalCategory = document.getElementById("modalCategory");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+
+    works.forEach((w) => {
+      const card = document.createElement("article");
+      card.className = "work-card";
+      card.innerHTML = `
+        <img class="work-thumb" src="${w.img}" alt="${w.title}" />
+        <div class="work-content">
+          <div class="work-meta">
+            <span>${w.category}</span>
+            <span>${w.year}</span>
+          </div>
+          <h3>${w.title}</h3>
+          <p>${w.desc}</p>
+          <span class="work-open">Inspect Preview →</span>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        modalImg.src = w.img;
+        modalImg.alt = w.title;
+        modalCategory.textContent = `${w.category} · ${w.year}`;
+        modalTitle.textContent = w.title;
+        modalDesc.textContent = w.desc;
+        workModal.classList.add("open");
+      });
+      worksGrid.appendChild(card);
+    });
+
+    document.getElementById("closeModal").addEventListener("click", () => {
+      workModal.classList.remove("open");
+    });
+    workModal.addEventListener("click", (e) => {
+      if (e.target === workModal) workModal.classList.remove("open");
+    });
+
+    // Copy project note helper
+    document.getElementById("copyBriefBtn").addEventListener("click", async () => {
+      const text = document.getElementById("briefText").value;
+      const status = document.getElementById("briefStatus");
+      try {
+        await navigator.clipboard.writeText(text);
+        status.textContent = "Copied to clipboard—ready to paste into email or DM.";
+      } catch {
+        status.textContent = "Select the text above and press Ctrl+C / Cmd+C to copy.";
+      }
+    });
   </script>
 </body>
 </html>
