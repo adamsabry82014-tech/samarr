@@ -3,74 +3,317 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Your Name — Portfolio</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Samar — Portfolio</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --surface: #111827;
+      --border: #1f2937;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --accent: #38bdf8;
+      --accent-glow: rgba(56, 189, 248, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #111c33, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .logo span {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.75rem;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-glow);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -1px;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.15rem;
+      max-width: 560px;
+      margin-bottom: 2rem;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #090d16;
+      font-weight: 700;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.3);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      box-shadow: none;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 0;
+    }
+
+    h2 {
+      font-size: 1.75rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    /* Project Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1.75rem;
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+    }
+
+    .card h3 {
+      font-size: 1.2rem;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      flex-grow: 1;
+    }
+
+    .tags {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--muted);
+      font-size: 0.75rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .card a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Skills */
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .skill-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1.1rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+      padding: 2.5rem 0;
+      border-top: 1px solid var(--border);
+      margin-top: 3rem;
+    }
+  </style>
 </head>
 <body>
-  <header class="hero">
+  <div class="container">
     <nav>
-      <span class="logo">YourName</span>
+      <div class="logo">Samar<span>.</span></div>
       <div class="nav-links">
         <a href="#projects">Projects</a>
-        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
-    <div class="hero-content">
-      <h1>Hi, I'm Your Name.</h1>
-      <p>I build clean, fast websites and solve real-world problems.</p>
-      <a href="#projects" class="btn">View My Work</a>
-    </div>
-  </header>
 
-  <main>
-    <section id="projects" class="section">
-      <h2>Selected Projects</h2>
+    <header class="hero">
+      <span class="badge">Available for work</span>
+      <h1>Hi, I'm Samar.<br>I build things for the web.</h1>
+      <p>Welcome to my portfolio. I enjoy designing clean interfaces, learning new tech, and turning ideas into real projects.</p>
+      <div class="btn-group">
+        <a href="#projects" class="btn">See My Projects</a>
+        <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+      </div>
+    </header>
+
+    <section id="projects">
+      <h2>Featured Projects</h2>
+      <p class="section-subtitle">A few things I've built recently.</p>
       <div class="grid">
         <article class="card">
-          <h3>Project One</h3>
-          <p>A brief 1–2 sentence description of what this project does and the tools used.</p>
-          <a href="https://github.com/yourusername/project-one" target="_blank">View Code →</a>
+          <h3>Portfolio Website</h3>
+          <p>My personal portfolio built with HTML and CSS and deployed globally on Cloudflare.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+            <span class="tag">Cloudflare</span>
+          </div>
+          <a href="https://github.com/adamsabry82014-tech/samarr" target="_blank">View Source →</a>
         </article>
 
         <article class="card">
           <h3>Project Two</h3>
-          <p>Highlight the problem you solved and the result or impact.</p>
-          <a href="https://github.com/yourusername/project-two" target="_blank">Live Demo →</a>
+          <p>Describe a project you made, a school assignment, or something you are currently building.</p>
+          <div class="tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Design</span>
+          </div>
+          <a href="#" target="_blank">Coming Soon →</a>
         </article>
 
         <article class="card">
           <h3>Project Three</h3>
-          <p>Include a link to a live demo, repository, or case study.</p>
-          <a href="https://github.com/yourusername/project-three" target="_blank">View Project →</a>
+          <p>Add another project, design mockup, or hobby creation you want visitors to see.</p>
+          <div class="tags">
+            <span class="tag">UI/UX</span>
+            <span class="tag">Web</span>
+          </div>
+          <a href="#" target="_blank">Coming Soon →</a>
         </article>
       </div>
     </section>
 
-    <section id="about" class="section">
-      <h2>About & Skills</h2>
-      <p>Write 3–4 sentences about your background, what you enjoy building, and what roles or freelance work you are open to.</p>
-      <ul class="skills">
-        <li>HTML & CSS</li>
-        <li>JavaScript</li>
-        <li>UI/UX Design</li>
-        <li>Git & Cloudflare</li>
-      </ul>
-    </section>
-
-    <section id="contact" class="section">
-      <h2>Get in Touch</h2>
-      <p>Want to collaborate or chat? Send me an email or find me online.</p>
-      <div class="contact-links">
-        <a href="mailto:you@example.com" class="btn">you@example.com</a>
-        <a href="https://github.com/yourusername" target="_blank">GitHub</a>
-        <a href="https://linkedin.com/in/yourusername" target="_blank">LinkedIn</a>
+    <section id="skills">
+      <h2>Skills & Tools</h2>
+      <p class="section-subtitle">Technologies and tools I work with.</p>
+      <div class="skills">
+        <span class="skill-pill">HTML5</span>
+        <span class="skill-pill">CSS3</span>
+        <span class="skill-pill">Git & GitHub</span>
+        <span class="skill-pill">Cloudflare</span>
+        <span class="skill-pill">Problem Solving</span>
       </div>
     </section>
-  </main>
 
-  <footer>
-    <p>© 2026 Your Name</p>
-  </footer>
+    <section id="contact">
+      <h2>Let's Connect</h2>
+      <p class="section-subtitle">Feel free to reach out for collaborations, questions, or opportunities.</p>
+      <div class="btn-group">
+        <a href="mailto:your-email@example.com" class="btn">Email Me</a>
+        <a href="https://github.com/adamsabry82014-tech" target="_blank" class="btn btn-secondary">GitHub</a>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Samar. Built & hosted on Cloudflare.</p>
+    </footer>
+  </div>
 </body>
 </html>
