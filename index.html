@@ -3,27 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Samar — Portfolio</title>
+  <title>Creative — Samar Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,500;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500;1,600&family=Fredoka:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0b0b;
-      --surface: #141414;
-      --text: #f5f2eb;
-      --muted: #9a958e;
-      --accent: #ff3b14;
-      --border: rgba(245, 242, 235, 0.14);
+      --bg: #140b0f;
+      --surface: #211218;
+      --surface-2: #2b1720;
+      --text: #fbf3ec;
+      --muted: #cbb5ae;
+      --coral: #d9626c;
+      --coral-bright: #ef7882;
+      --champagne: #f4d6a8;
+      --border: rgba(244, 214, 168, 0.2);
     }
 
-    body.light-theme {
-      --bg: #f4f1ea;
-      --surface: #e8e3d8;
-      --text: #121212;
-      --muted: #5c5852;
-      --accent: #ff3b14;
-      --border: rgba(18, 18, 18, 0.16);
+    body.soft-light {
+      --bg: #f8ece6;
+      --surface: #ffffff;
+      --surface-2: #f2dfd7;
+      --text: #1c1015;
+      --muted: #695158;
+      --coral: #cf5662;
+      --coral-bright: #e06a75;
+      --champagne: #e8be84;
+      --border: rgba(28, 16, 21, 0.14);
     }
 
     * {
@@ -34,707 +40,645 @@
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
       font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(circle at 12% 8%, rgba(217, 98, 108, 0.28), transparent 42%),
+        radial-gradient(circle at 88% 18%, rgba(244, 214, 168, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
       overflow-x: hidden;
       transition: background 0.3s ease, color 0.3s ease;
     }
 
-    /* Floating Top Pill Nav */
-    .top-nav-wrap {
-      position: fixed;
-      top: 18px;
-      left: 0;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-      z-index: 50;
-      pointer-events: none;
-    }
-
-    .pill-nav {
-      pointer-events: auto;
-      display: inline-flex;
-      align-items: center;
-      gap: 18px;
-      background: var(--text);
-      color: var(--bg);
-      padding: 6px 8px;
-      border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
-    }
-
-    .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: none;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      font-weight: 700;
-    }
-
-    .theme-btn {
-      background: transparent;
-      color: var(--bg);
-      font-size: 1rem;
-    }
-
-    .menu-btn {
-      background: var(--accent);
-      color: #ffffff;
-      font-size: 1rem;
-    }
-
-    .brand-pill {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 600;
-      font-size: 1.15rem;
-      letter-spacing: 0.2px;
-      white-space: nowrap;
-    }
-
-    /* Drawer Menu */
-    .drawer {
-      position: fixed;
-      inset: 0;
-      background: rgba(11, 11, 11, 0.96);
-      color: #f5f2eb;
-      display: none;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      gap: 1.5rem;
-      z-index: 60;
-    }
-
-    .drawer.open {
-      display: flex;
-    }
-
-    .drawer a {
-      color: #f5f2eb;
-      text-decoration: none;
-      font-family: "Cormorant Garamond", serif;
-      font-style: italic;
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-    }
-
-    .drawer a:hover {
-      color: var(--accent);
-    }
-
-    .close-drawer {
-      position: absolute;
-      top: 24px;
-      right: 28px;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 1.2rem;
-      cursor: pointer;
-    }
-
-    /* Editorial Statement Header */
-    .statement-hero {
-      padding: 6.5rem 1.5rem 2.5rem;
-      text-align: center;
-      position: relative;
-    }
-
-    .statement-hero::before {
-      content: "";
-      position: fixed;
-      left: 16px;
-      top: 50%;
-      width: 10px;
-      height: 10px;
-      border-radius: 50%;
-      background: var(--accent);
-      transform: translateY(-50%);
-      z-index: 40;
-    }
-
-    .statement-hero h1 {
-      font-family: "Plus Jakarta Sans", sans-serif;
-      font-weight: 800;
-      font-size: clamp(2.1rem, 5.2vw, 4.3rem);
-      line-height: 1.03;
-      letter-spacing: -0.03em;
-      color: var(--accent);
-    }
-
-    .statement-hero .italic-sub {
-      display: block;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      color: var(--text);
-      font-size: clamp(2.4rem, 5.8vw, 4.7rem);
-      margin-top: 0.1rem;
-    }
-
-    /* Featured Portfolio Title */
-    .featured-banner {
-      padding: 3.5rem 1.5rem 2rem;
-      max-width: 1200px;
+    .container {
+      max-width: 1160px;
       margin: 0 auto;
-      position: relative;
+      padding: 0 1.5rem;
     }
 
-    .kicker {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      color: var(--accent);
-      font-size: 1.35rem;
-      margin-bottom: -0.5rem;
-    }
-
-    .display-serif-giant {
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-weight: 500;
-      text-align: center;
-      font-size: clamp(4.2rem, 15vw, 11.5rem);
-      line-height: 0.9;
-      letter-spacing: -0.02em;
-      color: var(--text);
-    }
-
-    .counter-label {
-      text-align: right;
-      font-size: 0.72rem;
-      letter-spacing: 0.16em;
-      color: var(--muted);
-      margin-top: 0.75rem;
-      text-transform: uppercase;
-    }
-
-    .all-work-wrap {
-      display: flex;
-      justify-content: center;
-      margin-top: 2rem;
-    }
-
-    .circle-cta {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text);
-      text-decoration: none;
-      font-size: 0.78rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      padding: 1.1rem 1.5rem;
-    }
-
-    .circle-cta::after {
-      content: "";
-      position: absolute;
-      right: -8px;
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
-      background: var(--accent);
-      opacity: 0.88;
-      z-index: -1;
-      transition: transform 0.25s ease;
-    }
-
-    .circle-cta:hover::after {
-      transform: scale(1.1);
-    }
-
-    /* Scroll-Expanding Center Card Showcase */
-    .scroll-stage {
-      height: 185vh;
-      position: relative;
-      margin-top: 2rem;
-    }
-
-    .sticky-frame {
+    /* Top Header with Top-Left "Creative" Logo */
+    header.site-header {
       position: sticky;
       top: 0;
-      height: 100vh;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #16242b;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: rgba(20, 11, 15, 0.72);
+      border-bottom: 1px solid var(--border);
     }
 
-    .backdrop-scene {
+    body.soft-light header.site-header {
+      background: rgba(248, 236, 230, 0.78);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      gap: 1rem;
+    }
+
+    .creative-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-decoration: none;
+      font-family: "Fredoka", cursive, sans-serif;
+      font-weight: 700;
+      font-size: 1.65rem;
+      color: var(--champagne);
+      -webkit-text-stroke: 1.4px #180c11;
+      paint-order: stroke fill;
+      text-shadow: 2px 3px 0 rgba(24, 12, 17, 0.65);
+      letter-spacing: -0.01em;
+    }
+
+    .logo-chip {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--coral-bright);
+      box-shadow: 0 0 0 3px rgba(244, 214, 168, 0.25);
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .nav-group a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-group a:hover {
+      color: var(--champagne);
+    }
+
+    .mode-btn {
+      background: var(--surface-2);
+      color: var(--champagne);
+      border: 1px solid var(--border);
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Split Bento Hero */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.5rem;
+      padding: 2.5rem 0 2rem;
+    }
+
+    .hero-main {
+      background: linear-gradient(145deg, rgba(217, 98, 108, 0.24), var(--surface));
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: clamp(1.75rem, 4vw, 3rem);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      color: var(--champagne);
+      background: rgba(217, 98, 108, 0.25);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      width: fit-content;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(2.1rem, 4.5vw, 3.5rem);
+      line-height: 1.08;
+      font-weight: 800;
+      margin-top: 1rem;
+    }
+
+    .hero-main h1 em {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-weight: 600;
+      color: var(--champagne);
+      font-size: 1.12em;
+    }
+
+    .hero-main p {
+      color: var(--muted);
+      margin-top: 1rem;
+      max-width: 520px;
+      font-size: 1rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, var(--coral-bright), var(--coral));
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.75rem 1.35rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--champagne);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.75rem 1.35rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+    }
+
+    .hero-side {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .quote-card {
+      background: linear-gradient(160deg, #cf5965 0%, #8f3444 100%);
+      color: #fff7ef;
+      border-radius: 24px;
+      padding: 1.75rem;
+      border: 1px solid rgba(244, 214, 168, 0.35);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .quote-card blockquote {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      line-height: 1.25;
+      color: var(--champagne);
+    }
+
+    .quote-card span {
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      margin-top: 1rem;
+      display: block;
+    }
+
+    .stats-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.35rem 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .stats-card strong {
+      font-size: 1.45rem;
+      color: var(--champagne);
+      display: block;
+    }
+
+    .stats-card small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    /* Scroll Transition Section */
+    .scroll-section {
+      padding: 3.5rem 0 2rem;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .scroll-track {
+      height: 165vh;
+      position: relative;
+    }
+
+    .scroll-sticky {
+      position: sticky;
+      top: 76px;
+      height: calc(100vh - 96px);
+      border-radius: 24px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+    }
+
+    .scroll-bg {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: brightness(0.72) saturate(1.08);
+      filter: brightness(0.65) saturate(1.1);
     }
 
-    .campaign-title {
+    .scroll-tint {
       position: absolute;
-      top: 13%;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-      font-family: "Cormorant Garamond", Georgia, serif;
-      font-style: italic;
-      font-size: clamp(2.8rem, 6.5vw, 5rem);
-      color: #ffffff;
-      text-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      inset: 0;
+      background: linear-gradient(135deg, rgba(217, 98, 108, 0.28), rgba(20, 11, 15, 0.45));
       pointer-events: none;
     }
 
-    .expanding-card {
+    .scroll-frame-card {
       position: relative;
-      z-index: 3;
-      width: var(--card-w, 340px);
-      height: var(--card-h, 430px);
-      border-radius: var(--card-r, 6px);
+      z-index: 2;
+      width: var(--frame-w, 320px);
+      height: var(--frame-h, 360px);
+      border-radius: var(--frame-r, 20px);
       overflow: hidden;
-      background: #b9c3b6;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: box-shadow 0.2s ease;
+      border: 2px solid var(--champagne);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      background: var(--surface-2);
     }
 
-    .expanding-card img {
+    .scroll-frame-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
 
-    .card-badge-dot {
+    .scroll-caption-pill {
       position: absolute;
-      top: 22%;
-      right: 14%;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      background: rgba(255, 59, 20, 0.78);
-      pointer-events: none;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 3;
+      background: rgba(20, 11, 15, 0.85);
+      color: var(--champagne);
+      border: 1px solid var(--border);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
     }
 
-    .bottom-wordmark {
-      position: absolute;
-      bottom: -18px;
-      left: 24px;
-      z-index: 4;
-      font-family: "Anton", sans-serif;
-      text-transform: uppercase;
-      font-size: clamp(4.5rem, 14vw, 11rem);
-      line-height: 0.85;
-      color: var(--bg);
-      pointer-events: none;
+    /* Topic-to-Picture Switcher Section */
+    .topics-section {
+      padding: 4.5rem 0 4rem;
     }
 
-    /* Services / Interactive Fanned Swatches */
-    .services-section {
-      max-width: 1220px;
-      margin: 0 auto;
-      padding: 6rem 1.5rem 5rem;
+    .topics-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.25fr;
+      gap: 1.5rem;
+      align-items: start;
     }
 
-    .services-header {
+    .topic-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .topic-btn {
+      text-align: left;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.95rem 1.15rem;
+      border-radius: 14px;
+      cursor: pointer;
       display: flex;
       justify-content: space-between;
-      align-items: flex-end;
-      margin-bottom: 1.5rem;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    .swatch-prompt {
-      text-align: center;
-      margin-bottom: 2.5rem;
-    }
-
-    .services-layout {
-      display: grid;
-      grid-template-columns: minmax(280px, 1.35fr) minmax(280px, 1fr);
-      gap: 2.5rem;
       align-items: center;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
 
-    .preview-box {
+    .topic-btn:hover {
+      transform: translateX(4px);
+      border-color: var(--champagne);
+    }
+
+    .topic-btn.active {
+      background: linear-gradient(135deg, rgba(217, 98, 108, 0.35), var(--surface-2));
+      border-color: var(--champagne);
+      color: var(--champagne);
+    }
+
+    .topic-btn small {
+      font-size: 0.75rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .topic-stage {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: 22px;
       overflow: hidden;
     }
 
-    .preview-box img {
+    .topic-stage img {
       width: 100%;
-      height: 360px;
+      height: 380px;
       object-fit: cover;
       display: block;
     }
 
-    .preview-meta {
+    .topic-stage-body {
+      padding: 1.35rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 0.9rem 1.1rem;
-      font-size: 0.9rem;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
-    .preview-link {
-      color: var(--accent);
-      text-decoration: none;
-      font-weight: 600;
+    .topic-stage-body h3 {
+      font-size: 1.2rem;
+      color: var(--champagne);
     }
 
-    /* Fanned Bookmark / Swatch Deck */
-    .swatch-deck-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-    }
-
-    .swatch-deck {
-      position: relative;
-      width: 310px;
-      height: 370px;
-    }
-
-    .swatch-card {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      width: 96px;
-      height: 320px;
-      border-radius: 14px;
-      border: none;
-      cursor: pointer;
-      transform-origin: 88% 92%;
-      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 12px 6px;
-      box-shadow: -6px 8px 20px rgba(0, 0, 0, 0.45);
-    }
-
-    .swatch-card span {
-      writing-mode: vertical-rl;
-      font-size: 0.78rem;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      white-space: nowrap;
-    }
-
-    .swatch-card.active {
-      box-shadow: 0 16px 36px rgba(255, 59, 20, 0.35);
-      outline: 2px solid #ffffff;
-    }
-
-    .swatch-detail {
-      text-align: center;
-      max-width: 320px;
-    }
-
-    .swatch-detail h3 {
-      font-size: 1.15rem;
-      margin-bottom: 0.25rem;
-    }
-
-    .swatch-detail p {
+    .topic-stage-body p {
       color: var(--muted);
       font-size: 0.9rem;
+      margin-top: 0.2rem;
     }
 
     footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 0;
       text-align: center;
-      padding: 3rem 1.5rem;
       color: var(--muted);
       font-size: 0.85rem;
-      border-top: 1px solid var(--border);
     }
 
-    @media (max-width: 820px) {
-      .services-layout {
+    @media (max-width: 860px) {
+      .hero-grid,
+      .topics-grid {
         grid-template-columns: 1fr;
       }
-      .swatch-deck {
-        transform: scale(0.9);
+      .nav-group a {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <!-- Floating Top Navigation Pill -->
-  <div class="top-nav-wrap">
-    <nav class="pill-nav" aria-label="Primary">
-      <button class="icon-btn theme-btn" id="themeToggle" title="Toggle light/dark mode" aria-label="Toggle theme">☀</button>
-      <span class="brand-pill">Samar.</span>
-      <button class="icon-btn menu-btn" id="openMenu" title="Open menu" aria-label="Open menu">=</button>
-    </nav>
-  </div>
-
-  <!-- Fullscreen Navigation Drawer -->
-  <div class="drawer" id="navDrawer">
-    <button class="close-drawer" id="closeMenu" aria-label="Close menu">✕</button>
-    <a href="#top" class="drawer-link">Home</a>
-    <a href="#showcase" class="drawer-link">Showcase</a>
-    <a href="#services" class="drawer-link">Services</a>
-    <a href="#contact" class="drawer-link">Contact</a>
-  </div>
-
-  <!-- Editorial Headline -->
-  <header class="statement-hero" id="top">
-    <h1>
-      Making ordinary things
-      <span class="italic-sub">extraordinarily seen.</span>
-    </h1>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="creative-logo" aria-label="Creative Home">
+        <span class="logo-chip"></span>
+        <span>Creative</span>
+      </a>
+      <nav class="nav-group">
+        <a href="#scroll-showcase">Scroll Transition</a>
+        <a href="#topic-gallery">Topic Pictures</a>
+        <a href="#contact">Contact</a>
+        <button class="mode-btn" id="modeToggle" type="button">Light / Dark</button>
+      </nav>
+    </div>
   </header>
 
-  <!-- Featured Portfolio Heading -->
-  <section class="featured-banner">
-    <p class="kicker">Featured</p>
-    <h2 class="display-serif-giant">Portfolio</h2>
-    <div class="counter-label">07 OF 40 PROJECTS</div>
-    <div class="all-work-wrap">
-      <a href="#services" class="circle-cta">All Work →</a>
-    </div>
-  </section>
-
-  <!-- Scroll-Driven Expanding Center Card -->
-  <section class="scroll-stage" id="showcase">
-    <div class="sticky-frame" id="stickyFrame">
-      <img
-        class="backdrop-scene"
-        src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
-        alt="Coastal backdrop"
-      />
-      <div class="campaign-title">Coastal</div>
-      <div class="expanding-card" id="expandingCard">
-        <img
-          src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80"
-          alt="Featured beach visual"
-        />
-        <div class="card-badge-dot"></div>
-      </div>
-      <div class="bottom-wordmark">Summer</div>
-    </div>
-  </section>
-
-  <!-- Interactive Fanned Swatch / Bookmark Selector -->
-  <section class="services-section" id="services">
-    <div class="services-header">
-      <span>Disciplines</span>
-      <span>07 Services</span>
-    </div>
-
-    <div class="swatch-prompt">
-      <p class="kicker" style="margin-bottom: 0.25rem;">Services</p>
-      <div class="counter-label" style="text-align: center;">
-        Pick a swatch to see each service and a piece of work behind it.
-      </div>
-    </div>
-
-    <div class="services-layout">
-      <div class="preview-box">
-        <img
-          id="servicePreviewImg"
-          src="https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1400&q=80"
-          alt="Service preview"
-        />
-        <div class="preview-meta">
-          <div>
-            <strong id="servicePreviewTitle">06 Motion and AI Videos</strong>
-            <div style="color: var(--muted); font-size: 0.82rem;" id="servicePreviewCaption">
-              Every Angle Every Frame — Motion
-            </div>
+  <main class="container" id="top">
+    <!-- New Split Hero Layout -->
+    <section class="hero-grid">
+      <div class="hero-main">
+        <div>
+          <span class="eyebrow">Samar Designer · Visual Portfolio</span>
+          <h1>Turning bold ideas into <em>distinctive</em> visual stories.</h1>
+          <p>
+            A fresh editorial layout blending coral-rose warmth, champagne highlights,
+            and interactive visual showcases.
+          </p>
+          <div class="hero-actions">
+            <a href="#topic-gallery" class="btn-coral">Browse by Topic</a>
+            <a href="#scroll-showcase" class="btn-ghost">Try Scroll View</a>
           </div>
-          <a href="#contact" class="preview-link" id="servicePreviewAction">Explore →</a>
         </div>
       </div>
 
-      <div class="swatch-deck-wrap">
-        <div class="swatch-deck" id="swatchDeck"></div>
-        <div class="swatch-detail">
-          <h3 id="activeSwatchName">Motion and AI Videos</h3>
-          <p id="activeSwatchDesc">Click any colored tab on the fan to switch the featured image and topic.</p>
+      <div class="hero-side">
+        <div class="quote-card">
+          <blockquote>“The worst enemy to creativity is self-doubt.”</blockquote>
+          <span>Samar Saber · Graphic Designer</span>
+        </div>
+        <div class="stats-card">
+          <div>
+            <strong>06 Topics</strong>
+            <small>Interactive picture selector</small>
+          </div>
+          <div>
+            <strong>Scroll FX</strong>
+            <small>Smooth frame transition</small>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
+
+    <!-- Scroll Transition Showcase -->
+    <section class="scroll-section" id="scroll-showcase">
+      <div class="section-head">
+        <h2>Scroll Frame Transition</h2>
+        <p>Scroll down through this section to expand the inner picture frame.</p>
+      </div>
+
+      <div class="scroll-track" id="scrollTrack">
+        <div class="scroll-sticky">
+          <img
+            class="scroll-bg"
+            src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=1600&q=80"
+            alt="Coastal scene"
+          />
+          <div class="scroll-tint"></div>
+          <div class="scroll-frame-card" id="scrollFrameCard">
+            <img
+              src="https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=1200&q=80"
+              alt="Transition highlight frame"
+            />
+          </div>
+          <div class="scroll-caption-pill" id="scrollPercent">Transition: 0%</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Topic-Based Picture Switcher -->
+    <section class="topics-section" id="topic-gallery">
+      <div class="section-head">
+        <h2>Pick a Topic to View Its Picture</h2>
+        <p>Select any topic on the left to display its matching picture.</p>
+      </div>
+
+      <div class="topics-grid">
+        <div class="topic-pills" id="topicList"></div>
+
+        <div class="topic-stage">
+          <img
+            id="topicImg"
+            src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=80"
+            alt="Selected topic picture"
+          />
+          <div class="topic-stage-body">
+            <div>
+              <h3 id="topicTitle">Brand & Campaign</h3>
+              <p id="topicDesc">Bold visual direction and campaign concepts.</p>
+            </div>
+            <span class="eyebrow" id="topicBadge">01 / 06</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer id="contact">
-    <p>Samar Portfolio · Hosted on Cloudflare · <a href="mailto:hello@example.com" style="color: var(--accent);">hello@example.com</a></p>
+    <div class="container">
+      Creative Portfolio · Samar Saber · <a href="mailto:s_saber7@hotmail.com" style="color: var(--champagne);">s_saber7@hotmail.com</a>
+    </div>
   </footer>
 
   <script>
-    // 1. Theme & Drawer Controls
-    const themeToggle = document.getElementById("themeToggle");
-    themeToggle.addEventListener("click", () => {
-      document.body.classList.toggle("light-theme");
-      themeToggle.textContent = document.body.classList.contains("light-theme") ? "☾" : "☀";
+    // Theme toggle
+    document.getElementById("modeToggle").addEventListener("click", () => {
+      document.body.classList.toggle("soft-light");
     });
 
-    const navDrawer = document.getElementById("navDrawer");
-    document.getElementById("openMenu").addEventListener("click", () => navDrawer.classList.add("open"));
-    document.getElementById("closeMenu").addEventListener("click", () => navDrawer.classList.remove("open"));
-    document.querySelectorAll(".drawer-link").forEach((link) => {
-      link.addEventListener("click", () => navDrawer.classList.remove("open"));
-    });
+    // Scroll transition calculation
+    const scrollTrack = document.getElementById("scrollTrack");
+    const scrollFrameCard = document.getElementById("scrollFrameCard");
+    const scrollPercent = document.getElementById("scrollPercent");
 
-    // 2. Scroll-Driven Center Card Expansion
-    const scrollStage = document.getElementById("showcase");
-    const expandingCard = document.getElementById("expandingCard");
+    function updateScrollTransition() {
+      const rect = scrollTrack.getBoundingClientRect();
+      const maxScroll = Math.max(scrollTrack.offsetHeight - window.innerHeight, 1);
+      const progress = Math.min(Math.max(-rect.top / maxScroll, 0), 1);
 
-    function updateScrollCard() {
-      const rect = scrollStage.getBoundingClientRect();
-      const totalTravel = scrollStage.offsetHeight - window.innerHeight;
-      const scrolled = Math.min(Math.max(-rect.top, 0), Math.max(totalTravel, 1));
-      const progress = scrolled / Math.max(totalTravel, 1); // 0 -> 1
+      const startW = Math.min(320, window.innerWidth * 0.7);
+      const endW = Math.min(window.innerWidth * 0.88, 1080);
+      const startH = 340;
+      const endH = Math.min(window.innerHeight * 0.68, 560);
+      const radius = Math.round(20 - progress * 8);
 
-      const startW = Math.min(340, window.innerWidth * 0.65);
-      const endW = Math.min(window.innerWidth * 0.92, 1180);
-      const startH = 420;
-      const endH = Math.min(window.innerHeight * 0.78, 660);
-      const radius = Math.round(6 + progress * 14);
-
-      expandingCard.style.setProperty("--card-w", `${Math.round(startW + (endW - startW) * progress)}px`);
-      expandingCard.style.setProperty("--card-h", `${Math.round(startH + (endH - startH) * progress)}px`);
-      expandingCard.style.setProperty("--card-r", `${radius}px`);
+      scrollFrameCard.style.setProperty("--frame-w", `${Math.round(startW + (endW - startW) * progress)}px`);
+      scrollFrameCard.style.setProperty("--frame-h", `${Math.round(startH + (endH - startH) * progress)}px`);
+      scrollFrameCard.style.setProperty("--frame-r", `${radius}px`);
+      scrollPercent.textContent = `Transition: ${Math.round(progress * 100)}%`;
     }
 
-    window.addEventListener("scroll", updateScrollCard, { passive: true });
-    window.addEventListener("resize", updateScrollCard);
-    updateScrollCard();
+    window.addEventListener("scroll", updateScrollTransition, { passive: true });
+    window.addEventListener("resize", updateScrollTransition);
+    updateScrollTransition();
 
-    // 3. Interactive Fanned Swatch / Bookmark Deck
-    const services = [
+    // Topic-based picture selector
+    const topics = [
       {
-        num: "01",
-        label: "Campaigns",
-        color: "#6b5ce7",
-        textColor: "#ffffff",
-        caption: "Brand Launch — Creative Direction",
-        desc: "Cohesive visual campaigns designed to stand out across social and digital channels.",
+        title: "Brand & Campaign",
+        desc: "Cohesive identity concepts, posters, and campaign visuals.",
         img: "https://images.unsplash.com/photo-1513364776144-60967b0f800f?auto=format&fit=crop&w=1400&q=80"
       },
       {
-        num: "02",
-        label: "Master Visuals",
-        color: "#ff5722",
-        textColor: "#141414",
-        caption: "Hero Key Art — Visual Craft",
-        desc: "High-impact centerpiece imagery crafted for campaigns, releases, and showcases.",
+        title: "Editorial & Print",
+        desc: "Balanced layouts, expressive typography, and print-ready frames.",
         img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=80"
       },
       {
-        num: "03",
-        label: "Retouching",
-        color: "#1b8a5a",
-        textColor: "#ffffff",
-        caption: "Color & Polish — Post Production",
-        desc: "Clean compositing, lighting balance, and detail refinement for crisp finished visuals.",
-        img: "https://images.unsplash.com/photo-1492691527719-9d1e07e534b4?auto=format&fit=crop&w=1400&q=80"
-      },
-      {
-        num: "04",
-        label: "Creative Metaphor",
-        color: "#f4b41a",
-        textColor: "#141414",
-        caption: "Concept Storytelling — Idea Lab",
-        desc: "Visual metaphors that turn abstract ideas into memorable, immediate imagery.",
-        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80"
-      },
-      {
-        num: "05",
-        label: "Social Media",
-        color: "#141414",
-        textColor: "#f5f2eb",
-        caption: "Feed & Reels — Social Systems",
-        desc: "Scroll-stopping layouts and visual series built for modern social feeds.",
-        img: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=80"
-      },
-      {
-        num: "06",
-        label: "Motion and AI Videos",
-        color: "#f2a7c6",
-        textColor: "#141414",
-        caption: "Every Angle Every Frame — Motion",
-        desc: "Dynamic motion sequences and AI-assisted visuals brought together into one story.",
+        title: "Motion & Visuals",
+        desc: "Dynamic frames and movement studies for modern screens.",
         img: "https://images.unsplash.com/photo-1540747913346-19e32dc3e97e?auto=format&fit=crop&w=1400&q=80"
       },
       {
-        num: "07",
-        label: "Photo Design",
-        color: "#b7986c",
-        textColor: "#141414",
-        caption: "Editorial Frames — Photography",
-        desc: "Curated photography and styled visual compositions tailored to each topic.",
+        title: "Photo Styling",
+        desc: "Curated lighting, mood, and color grading for photography.",
         img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        title: "Social Visuals",
+        desc: "Eye-catching social formats crafted to stop the scroll.",
+        img: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        title: "Concept Art",
+        desc: "Experimental visual directions and creative storytelling.",
+        img: "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1400&q=80"
       }
     ];
 
-    const swatchDeck = document.getElementById("swatchDeck");
-    const previewImg = document.getElementById("servicePreviewImg");
-    const previewTitle = document.getElementById("servicePreviewTitle");
-    const previewCaption = document.getElementById("servicePreviewCaption");
-    const activeSwatchName = document.getElementById("activeSwatchName");
-    const activeSwatchDesc = document.getElementById("activeSwatchDesc");
+    const topicList = document.getElementById("topicList");
+    const topicImg = document.getElementById("topicImg");
+    const topicTitle = document.getElementById("topicTitle");
+    const topicDesc = document.getElementById("topicDesc");
+    const topicBadge = document.getElementById("topicBadge");
+    let currentTopic = 0;
 
-    let activeIndex = 5; // Starts on 06 Motion and AI Videos
-
-    function renderSwatches() {
-      swatchDeck.innerHTML = "";
-      const total = services.length;
-
-      services.forEach((item, idx) => {
+    function renderTopics() {
+      topicList.innerHTML = "";
+      topics.forEach((t, index) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = `swatch-card ${idx === activeIndex ? "active" : ""}`;
-        btn.style.background = item.color;
-        btn.style.color = item.textColor;
-
-        // Fan angle from bottom-right pivot
-        const offsetFromEnd = total - 1 - idx;
-        const baseAngle = -offsetFromEnd * 13;
-        const lift = idx === activeIndex ? -18 : 0;
-        btn.style.transform = `rotate(${baseAngle}deg) translateY(${lift}px)`;
-        btn.style.zIndex = idx === activeIndex ? 20 : idx + 1;
-
-        btn.innerHTML = `<span>${item.num} ${item.label}</span>`;
+        btn.className = `topic-btn ${index === currentTopic ? "active" : ""}`;
+        btn.innerHTML = `<span>${t.title}</span><small>0${index + 1}</small>`;
         btn.addEventListener("click", () => {
-          activeIndex = idx;
-          syncActiveService();
-          renderSwatches();
+          currentTopic = index;
+          syncTopic();
+          renderTopics();
         });
-
-        swatchDeck.appendChild(btn);
+        topicList.appendChild(btn);
       });
     }
 
-    function syncActiveService() {
-      const current = services[activeIndex];
-      previewImg.src = current.img;
-      previewImg.alt = current.label;
-      previewTitle.textContent = `${current.num} ${current.label}`;
-      previewCaption.textContent = current.caption;
-      activeSwatchName.textContent = current.label;
-      activeSwatchDesc.textContent = current.desc;
+    function syncTopic() {
+      const item = topics[currentTopic];
+      topicImg.src = item.img;
+      topicImg.alt = item.title;
+      topicTitle.textContent = item.title;
+      topicDesc.textContent = item.desc;
+      topicBadge.textContent = `0${currentTopic + 1} / 0${topics.length}`;
     }
 
-    syncActiveService();
-    renderSwatches();
+    syncTopic();
+    renderTopics();
   </script>
 </body>
 </html>
